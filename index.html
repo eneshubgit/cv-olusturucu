@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="CV Oluşturucu - Profesyonel özgeçmiş oluşturma aracı. Bilgilerinizi girin, anlık önizleme yapın ve PDF olarak indirin." />
+<meta name="keywords" content="CV, özgeçmiş, resume, CV oluşturucu, PDF CV" />
+<meta name="author" content="Muhammed Enes Aktaş" />
+<title>CV Oluşturucu | Profesyonel Özgeçmiş Hazırlama Aracı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- LEFT PANEL - FORM -->
+  <aside class="panel-form" id="panel-form">
+    <div class="form-header">
+      <div class="form-logo">
+        <span class="logo-icon">◈</span>
+        <span>CV<strong>Maker</strong></span>
+      </div>
+      <button class="btn-pdf" id="btn-pdf">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        PDF İndir
+      </button>
+    </div>
+
+    <div class="form-body">
+
+      <!-- 01 Kişisel -->
+      <div class="form-section">
+        <div class="section-label"><span class="section-num">01</span>Kişisel Bilgiler</div>
+        <div class="field-group">
+          <label class="field-label">Profil Fotoğrafı</label>
+          <div class="photo-upload-area">
+            <input type="file" id="input-photo" accept="image/*" class="photo-file-input" />
+            <div class="photo-placeholder" id="photo-placeholder">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              <span>Yükle</span>
+            </div>
+            <img id="photo-thumb" class="photo-thumb" src="" alt="" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="input-name">Ad Soyad</label>
+          <input class="field-input" type="text" id="input-name" placeholder="Ahmet Yılmaz" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="input-title">Unvan / Meslek</label>
+          <input class="field-input" type="text" id="input-title" placeholder="Kıdemli Yazılım Mühendisi" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="input-summary">Kısa Özet</label>
+          <textarea class="field-input field-textarea" id="input-summary" rows="3" placeholder="Deneyimlerinizi özetleyin…"></textarea>
+        </div>
+      </div>
+
+      <!-- 02 İletişim -->
+      <div class="form-section">
+        <div class="section-label"><span class="section-num">02</span>İletişim</div>
+        <div class="field-group"><label class="field-label" for="input-email">E-posta</label><input class="field-input" type="email" id="input-email" placeholder="ahmet@ornek.com" /></div>
+        <div class="field-group"><label class="field-label" for="input-phone">Telefon</label><input class="field-input" type="tel" id="input-phone" placeholder="+90 555 000 00 00" /></div>
+        <div class="field-group"><label class="field-label" for="input-location">Konum</label><input class="field-input" type="text" id="input-location" placeholder="İstanbul, Türkiye" /></div>
+        <div class="field-group"><label class="field-label" for="input-linkedin">LinkedIn</label><input class="field-input" type="text" id="input-linkedin" placeholder="linkedin.com/in/kullanici" /></div>
+        <div class="field-group"><label class="field-label" for="input-website">Web / GitHub</label><input class="field-input" type="text" id="input-website" placeholder="github.com/kullanici" /></div>
+      </div>
+
+      <!-- 03 Deneyim -->
+      <div class="form-section">
+        <div class="section-label"><span class="section-num">03</span>İş Deneyimi</div>
+        <div id="list-experience"></div>
+        <button class="btn-add" id="btn-add-exp">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Yeni Deneyim Ekle
+        </button>
+      </div>
+
+      <!-- 04 Eğitim -->
+      <div class="form-section">
+        <div class="section-label"><span class="section-num">04</span>Eğitim</div>
+        <div id="list-education"></div>
+        <button class="btn-add" id="btn-add-edu">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Yeni Eğitim Ekle
+        </button>
+      </div>
+
+      <!-- 05 Sertifika -->
+      <div class="form-section">
+        <div class="section-label"><span class="section-num">05</span>Sertifikalar</div>
+        <div id="list-cert"></div>
+        <button class="btn-add" id="btn-add-cert">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Yeni Sertifika Ekle
+        </button>
+      </div>
+
+      <!-- 06 Yetenek -->
+      <div class="form-section">
+        <div class="section-label"><span class="section-num">06</span>Yetenekler</div>
+        <div id="list-skill"></div>
+        <button class="btn-add" id="btn-add-skill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Yeni Yetenek Ekle
+        </button>
+      </div>
+
+      <!-- 07 Dil -->
+      <div class="form-section">
+        <div class="section-label"><span class="section-num">07</span>Diller</div>
+        <div id="list-lang"></div>
+        <button class="btn-add" id="btn-add-lang">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Yeni Dil Ekle
+        </button>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- RIGHT PANEL - PREVIEW -->
+  <main class="panel-preview">
+    <div class="preview-wrapper">
+      <div id="area-cv">
+
+        <div class="cv-header">
+          <div class="cv-header-left">
+            <img id="cv-photo" class="cv-photo" src="" alt="Profil" />
+          </div>
+          <div class="cv-header-right">
+            <h1 id="cv-name" class="cv-name">Ad Soyad</h1>
+            <p id="cv-title" class="cv-job-title">Unvan / Meslek</p>
+            <p id="cv-summary" class="cv-summary">Kısa özet buraya gelecek…</p>
+          </div>
+        </div>
+
+        <div class="cv-body">
+          <div class="cv-col-left">
+
+            <div class="cv-section">
+              <h2 class="cv-section-title">İletişim</h2>
+              <div class="cv-divider"></div>
+              <ul class="cv-contact-list">
+                <li class="cv-contact-item">
+                  <svg class="cv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  <span id="cv-email">—</span>
+                </li>
+                <li class="cv-contact-item">
+                  <svg class="cv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <span id="cv-phone">—</span>
+                </li>
+                <li class="cv-contact-item">
+                  <svg class="cv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span id="cv-location">—</span>
+                </li>
+                <li class="cv-contact-item">
+                  <svg class="cv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                  <span id="cv-linkedin">—</span>
+                </li>
+                <li class="cv-contact-item">
+                  <svg class="cv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  <span id="cv-website">—</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="cv-section">
+              <h2 class="cv-section-title">Yetenekler</h2>
+              <div class="cv-divider"></div>
+              <ul class="cv-skill-list" id="cv-skill-list"></ul>
+            </div>
+
+            <div class="cv-section">
+              <h2 class="cv-section-title">Diller</h2>
+              <div class="cv-divider"></div>
+              <ul class="cv-lang-list" id="cv-lang-list"></ul>
+            </div>
+
+          </div>
+
+          <div class="cv-col-right">
+
+            <div class="cv-section">
+              <h2 class="cv-section-title">İş Deneyimi</h2>
+              <div class="cv-divider"></div>
+              <div id="cv-exp-list"></div>
+            </div>
+
+            <div class="cv-section">
+              <h2 class="cv-section-title">Eğitim</h2>
+              <div class="cv-divider"></div>
+              <div id="cv-edu-list"></div>
+            </div>
+
+            <div class="cv-section">
+              <h2 class="cv-section-title">Sertifikalar</h2>
+              <div class="cv-divider"></div>
+              <div id="cv-cert-list"></div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<!-- html2pdf CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+<!-- Application Script -->
+<script src="js/app.js"></script>
+</body>
+</html>

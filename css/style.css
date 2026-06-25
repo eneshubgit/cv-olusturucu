@@ -1,0 +1,687 @@
+/* ============================================
+   CV Oluşturucu - Ana Stil Dosyası
+   Yazar: Muhammed Enes Aktaş
+   ============================================ */
+
+/* ── RESET & CSS DEĞİŞKENLERİ ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Uygulama arka plan renkleri */
+  --bg-shell: #0f1117;
+  --bg-form: #171b26;
+  --bg-form-card: #1e2336;
+
+  /* Kenarlık renkleri */
+  --border: #2a3050;
+  --border-light: #323a58;
+
+  /* Vurgu renkleri */
+  --accent: #6c7ef8;
+  --accent-dim: #2d3470;
+  --accent-glow: rgba(108, 126, 248, 0.18);
+
+  /* Metin renkleri */
+  --text-primary: #e8eaf6;
+  --text-muted: #8890b0;
+  --text-dimmed: #555e80;
+
+  /* Form input renkleri */
+  --input-bg: #242840;
+  --input-border: #343c60;
+
+  /* CV önizleme renkleri */
+  --cv-bg: #ffffff;
+  --cv-accent: #1a237e;
+  --cv-accent2: #3949ab;
+  --cv-sidebar: #f0f2ff;
+  --cv-text: #1a1f36;
+  --cv-muted: #5c6189;
+  --cv-divider: #c5cae9;
+
+  /* Layout */
+  --form-w: 420px;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg-shell);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+/* ── ANA LAYOUT ── */
+.app-shell {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* ============================================
+   SOL PANEL - FORM
+   ============================================ */
+.panel-form {
+  width: var(--form-w);
+  min-width: var(--form-w);
+  max-width: var(--form-w);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-form);
+  border-right: 1px solid var(--border);
+  overflow: hidden;
+}
+
+/* Form Başlığı */
+.form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.form-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  color: var(--text-primary);
+}
+
+.logo-icon {
+  color: var(--accent);
+  font-size: 20px;
+}
+
+.form-logo strong {
+  color: var(--accent);
+}
+
+/* PDF İndir Butonu */
+.btn-pdf {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  box-shadow: 0 2px 12px rgba(108, 126, 248, 0.35);
+}
+
+.btn-pdf:hover {
+  background: #8291fa;
+  box-shadow: 0 4px 20px rgba(108, 126, 248, 0.5);
+}
+
+.btn-pdf:active {
+  transform: scale(0.97);
+}
+
+.btn-pdf:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Form İçerik Alanı */
+.form-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 18px 40px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-light) transparent;
+}
+
+.form-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.form-body::-webkit-scrollbar-thumb {
+  background: var(--border-light);
+  border-radius: 10px;
+}
+
+/* Form Bölümleri */
+.form-section {
+  background: var(--bg-form-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 16px;
+  margin-bottom: 14px;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.section-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ── FORM ALANLARI ── */
+.field-group {
+  margin-bottom: 12px;
+}
+
+.field-group:last-child {
+  margin-bottom: 0;
+}
+
+.field-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+
+.field-input {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  padding: 9px 11px;
+  outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s;
+  resize: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.field-input::placeholder {
+  color: var(--text-dimmed);
+}
+
+.field-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.field-textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.field-input option {
+  background: #242840;
+  color: var(--text-primary);
+}
+
+/* Fotoğraf Yükleme Alanı */
+.photo-upload-area {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border: 2px dashed var(--input-border);
+  border-radius: 50%;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.2s;
+  margin: 0 auto 12px;
+  background: var(--input-bg);
+}
+
+.photo-upload-area:hover {
+  border-color: var(--accent);
+}
+
+.photo-file-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-dimmed);
+  font-size: 10px;
+  pointer-events: none;
+  text-align: center;
+}
+
+.photo-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: none;
+}
+
+/* Dinamik Eklenen Elemanlar */
+.dynamic-item {
+  background: var(--bg-shell);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 12px 12px;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.btn-remove {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  border: 1px solid #3d2a2a;
+  color: #e05c5c;
+  border-radius: 4px;
+  font-size: 11px;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+
+.btn-remove:hover {
+  background: rgba(224, 92, 92, 0.12);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Yeni Ekleme Butonu */
+.btn-add {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: transparent;
+  border: 1.5px dashed var(--accent-dim);
+  border-radius: 6px;
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  width: 100%;
+  justify-content: center;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn-add:hover {
+  background: var(--accent-glow);
+  border-color: var(--accent);
+}
+
+/* ============================================
+   SAĞ PANEL - ÖNİZLEME
+   ============================================ */
+.panel-preview {
+  flex: 1;
+  height: 100vh;
+  overflow-y: auto;
+  background: #e8eaf0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 32px 24px;
+  scrollbar-width: thin;
+  scrollbar-color: #bbbdcc transparent;
+}
+
+.preview-wrapper {
+  width: 100%;
+  max-width: 794px;
+  filter: drop-shadow(0 8px 40px rgba(0, 0, 0, 0.22));
+}
+
+/* ============================================
+   A4 CV ÖNİZLEME
+   ============================================ */
+#area-cv {
+  background: #fff;
+  width: 100%;
+  min-height: 1123px;
+  font-family: 'Inter', sans-serif;
+  color: var(--cv-text);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+/* CV Başlık Alanı */
+.cv-header {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: var(--cv-accent);
+  padding: 36px 40px 32px;
+}
+
+.cv-header-left {
+  flex-shrink: 0;
+}
+
+.cv-photo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  display: block;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.cv-header-right {
+  flex: 1;
+}
+
+.cv-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.cv-job-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.cv-summary {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.65;
+  max-width: 520px;
+}
+
+/* CV İçerik Alanı */
+.cv-body {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  min-height: calc(1123px - 168px);
+}
+
+/* Sol Sütun (İletişim, Yetenekler, Diller) */
+.cv-col-left {
+  background: var(--cv-sidebar);
+  padding: 28px 20px;
+  border-right: 1px solid var(--cv-divider);
+}
+
+/* Sağ Sütun (Deneyim, Eğitim, Sertifikalar) */
+.cv-col-right {
+  padding: 28px 32px;
+}
+
+/* CV Bölüm Başlıkları */
+.cv-section {
+  margin-bottom: 24px;
+}
+
+.cv-section:last-child {
+  margin-bottom: 0;
+}
+
+.cv-section-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--cv-accent);
+  margin-bottom: 6px;
+}
+
+.cv-divider {
+  height: 2px;
+  background: linear-gradient(90deg, var(--cv-accent2), transparent);
+  border-radius: 2px;
+  margin-bottom: 12px;
+}
+
+/* İletişim Listesi */
+.cv-contact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cv-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 10.5px;
+  color: var(--cv-muted);
+  line-height: 1.45;
+  word-break: break-all;
+}
+
+.cv-icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  stroke: var(--cv-accent2);
+  margin-top: 1px;
+}
+
+/* Yetenek Listesi */
+.cv-skill-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cv-skill-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cv-skill-name {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--cv-text);
+}
+
+.cv-skill-bar-wrap {
+  height: 4px;
+  background: #d0d4f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.cv-skill-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cv-accent), var(--cv-accent2));
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+/* Dil Listesi */
+.cv-lang-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cv-lang-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cv-lang-name {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--cv-text);
+}
+
+.cv-lang-level {
+  font-size: 10px;
+  color: var(--cv-accent2);
+  background: #e8eafc;
+  padding: 2px 7px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* Deneyim / Eğitim / Sertifika Öğeleri */
+.cv-exp-item,
+.cv-edu-item,
+.cv-cert-item {
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #eef0fa;
+  position: relative;
+  padding-left: 14px;
+}
+
+.cv-exp-item::before,
+.cv-edu-item::before,
+.cv-cert-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 5px;
+  height: 5px;
+  background: var(--cv-accent);
+  border-radius: 50%;
+}
+
+.cv-exp-item:last-child,
+.cv-edu-item:last-child,
+.cv-cert-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.cv-item-role {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cv-text);
+  line-height: 1.3;
+}
+
+.cv-item-company {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--cv-accent2);
+  margin-top: 1px;
+}
+
+.cv-item-date {
+  font-size: 10.5px;
+  color: var(--cv-muted);
+  margin-top: 2px;
+  font-style: italic;
+}
+
+.cv-item-desc {
+  font-size: 11.5px;
+  color: var(--cv-muted);
+  line-height: 1.6;
+  margin-top: 6px;
+}
+
+/* ============================================
+   YAZICI / BASKIYA ÖZEL STİLLER
+   ============================================ */
+@media print {
+  html,
+  body {
+    overflow: visible !important;
+    height: auto !important;
+    background: #fff !important;
+  }
+
+  .app-shell {
+    display: block !important;
+    height: auto !important;
+  }
+
+  .panel-form {
+    display: none !important;
+  }
+
+  .panel-preview {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+    padding: 0 !important;
+  }
+
+  .preview-wrapper {
+    max-width: 100% !important;
+    width: 100% !important;
+    filter: none !important;
+  }
+
+  #area-cv {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    margin: 0 auto !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+}
