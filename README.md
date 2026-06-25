@@ -14,7 +14,7 @@
 | **Öğrenci** | Muhammed Enes Aktaş |
 | **Öğrenci No** | 24010501136 |
 | **Ders** | CPP214 |
-| **GitHub** | [github.com/zzernits-hub](https://github.com/zzernits-hub) |
+| **GitHub** | [github.com/eneshubgit](https://github.com/eneshubgit) |
 
 ---
 
@@ -175,7 +175,7 @@ cv-olusturucu/
 
 1. **Repoyu klonlayın:**
    ```bash
-   git clone https://github.com/zzernits-hub/cv-olusturucu.git
+   git clone https://github.com/eneshubgit/cv-olusturucu.git
    ```
 
 2. **Proje dizinine gidin:**
@@ -234,7 +234,7 @@ Uygulamanın sol panelinde form alanları, sağ panelinde A4 CV önizlemesi bulu
 
 | Bağlantı | URL |
 |---|---|
-| **GitHub Repo** | [https://github.com/zzernits-hub/cv-olusturucu](https://github.com/zzernits-hub/cv-olusturucu) |
+| **GitHub Repo** | [https://github.com/eneshubgit/cv-olusturucu](https://github.com/eneshubgit/cv-olusturucu) |
 | **Canlı Demo (Vercel)** | *Deploy edildikten sonra güncellenecek* |
 
 ---

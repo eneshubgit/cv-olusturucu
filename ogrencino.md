@@ -10,7 +10,7 @@
 
 ## GitHub Bağlantısı
 
-🔗 **GitHub Repo:** [https://github.com/zzernits-hub/cv-olusturucu](https://github.com/zzernits-hub/cv-olusturucu)
+🔗 **GitHub Repo:** [https://github.com/eneshubgit/cv-olusturucu](https://github.com/eneshubgit/cv-olusturucu)
 
 ## Canlı Demo
 
