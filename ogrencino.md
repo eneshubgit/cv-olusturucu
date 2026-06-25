@@ -14,7 +14,7 @@
 
 ## Canlı Demo
 
-🌐 **Vercel:** [https://cv-olusturucu.vercel.app](https://cv-olusturucu.vercel.app) *(deploy edildikten sonra güncellenecektir)*
+🌐 **Vercel:** [https://cv-olusturucu-jet.vercel.app](https://cv-olusturucu-jet.vercel.app)
 
 ## Proje Hakkında
 

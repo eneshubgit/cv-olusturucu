@@ -2,7 +2,7 @@
 
 > Profesyonel ve modern bir özgeçmiş (CV) oluşturma web uygulaması.
 
-**🔗 Canlı Demo:** [https://cv-maker-enes.vercel.app](https://cv-maker-enes.vercel.app) *(Vercel'e deploy edildikten sonra güncellenecektir)*
+**🔗 Canlı Demo:** [https://cv-olusturucu-jet.vercel.app](https://cv-olusturucu-jet.vercel.app)
 
 ---
 
@@ -235,7 +235,7 @@ Uygulamanın sol panelinde form alanları, sağ panelinde A4 CV önizlemesi bulu
 | Bağlantı | URL |
 |---|---|
 | **GitHub Repo** | [https://github.com/eneshubgit/cv-olusturucu](https://github.com/eneshubgit/cv-olusturucu) |
-| **Canlı Demo (Vercel)** | *Deploy edildikten sonra güncellenecek* |
+| **Canlı Demo (Vercel)** | [https://cv-olusturucu-jet.vercel.app](https://cv-olusturucu-jet.vercel.app) |
 
 ---
 
